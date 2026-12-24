@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Video Results
+    match /videoResults/{videoId} {
+      allow read: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isSignedIn() 
+        && incoming().userId == request.auth.uid
+        && incoming().videoTitle is string && incoming().videoTitle.size() <= 200
+        && incoming().slogan is string && incoming().slogan.size() <= 300
+        && incoming().targetUrl is string && incoming().targetUrl.size() <= 1000
+        && incoming().templateTitle is string && incoming().templateTitle.size() <= 100;
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Partners
+    match /partners/{partnerId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // Broadcast Logs
+    match /broadcastLogs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && incoming().userId == request.auth.uid
+        && incoming().title is string && incoming().title.size() <= 200;
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+  }
+}

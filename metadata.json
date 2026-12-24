@@ -1,0 +1,6 @@
+{
+  "name": "AISBR - Video Builder & SaaS",
+  "description": "ระบบจัดการวิดีโอแอดและระบบจัดการ SBR สำหรับ TikTok, Lazada, Shopee และแดชบอร์ดวิเคราะห์ผลเชิงพาณิชย์ครบวงจร",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

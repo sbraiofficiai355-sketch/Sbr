@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "videoResult": {
+      "title": "Video Result",
+      "description": "Generated SBR video campaign results",
+      "type": "object",
+      "properties": {
+        "videoTitle": { "type": "string" },
+        "slogan": { "type": "string" },
+        "estimatedCtr": { "type": "number" },
+        "estimatedViews": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "templateTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["videoTitle", "slogan", "estimatedCtr", "estimatedViews", "targetUrl", "templateTitle", "createdAt", "userId"]
+    },
+    "partner": {
+      "title": "SBR Partner",
+      "description": "Registered partner in the SBR SaaS dashboard",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "tier": { "type": "string" },
+        "credits": { "type": "number" },
+        "videosCount": { "type": "number" },
+        "joinedDate": { "type": "string" },
+        "isCurrentUser": { "type": "boolean" }
+      },
+      "required": ["email", "tier", "credits", "videosCount", "joinedDate"]
+    },
+    "broadcastLog": {
+      "title": "Broadcast Log",
+      "description": "Broadcast logs of published SBR videos on various platforms",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "relatedProduct": { "type": "string" },
+        "platform": { "type": "string" },
+        "views": { "type": "number" },
+        "engagement": { "type": "number" },
+        "shares": { "type": "number" },
+        "ctr": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "relatedProduct", "platform", "views", "engagement", "shares", "ctr", "userId"]
+    }
+  },
+  "firestore": {
+    "/videoResults/{videoId}": {
+      "schema": "videoResult",
+      "description": "Stores generated video campaign results"
+    },
+    "/partners/{partnerId}": {
+      "schema": "partner",
+      "description": "Stores user profiles and credits"
+    },
+    "/broadcastLogs/{logId}": {
+      "schema": "broadcastLogs",
+      "description": "Stores broadcast analytics logs"
+    }
+  }
+}
